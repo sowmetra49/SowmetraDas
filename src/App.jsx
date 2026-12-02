@@ -11,6 +11,7 @@ import BlogEditor from './components/BlogEditor.jsx';
 import BlogReader from './components/BlogReader.jsx';
 import Books from './components/Books.jsx';
 import Projects from './components/Projects.jsx';
+import List100 from './components/List100.jsx';
 import Mindfulness from './components/Mindfulness.jsx';
 
 const NAVIGATION = [
@@ -18,7 +19,9 @@ const NAVIGATION = [
   ['blog', 'Blog'],
   ['books', 'Books'],
   ['projects', 'Projects'],
-  ['mindfulness', 'Mindfulness']
+  ['list100', 'List 100'],
+  ['mindfulness', 'Mindfulness'],
+  
 ];
 
 function getPage() {
@@ -532,6 +535,9 @@ export default function App() {
         )}
 
         {page === 'projects' && <Projects />}
+        {page === 'list100' && (
+  <List100 authorized={authorized} />
+)}
 
         {/* Keep timer running during navigation */}
 

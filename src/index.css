@@ -1093,3 +1093,208 @@ button.timer-icon:hover {
   max-width: 280px;
 }
 
+/* =================================
+   LIST 100 — LIFE GOALS
+================================= */
+
+.list100-page {
+  max-width: 900px;
+  min-height: 400px;
+}
+
+.list100-page h1 {
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 22px;
+}
+
+.list100-intro {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.list100-progress {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+/* Numbered list */
+
+.life-goals {
+  padding-left: 32px;
+  margin: 20px 0 35px;
+}
+
+.life-goals li {
+  padding: 2px 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.goal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.goal-title {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+/* Completed and incomplete symbols */
+
+.goal-status {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.goal-status.completed {
+  color: #4a7548;
+}
+
+.goal-status.incomplete {
+  color: #a45b50;
+}
+
+button.goal-status {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.goal-status:hover:not(:disabled) {
+  background: var(--hover);
+  border-radius: 4px;
+}
+
+/* Dark mode symbols */
+
+[data-theme="dark"] .goal-status.completed {
+  color: #a7cb99;
+}
+
+[data-theme="dark"] .goal-status.incomplete {
+  color: #dba69b;
+}
+
+/* Add goal form */
+
+.goal-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.goal-form input {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-form button {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Owner edit and delete controls */
+
+.goal-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.goal-actions button {
+  padding: 2px 5px;
+  font-size: 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+.goal-actions button:hover:not(:disabled) {
+  color: var(--link);
+}
+
+.goal-help {
+  margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .list100-page h1 {
+    font-size: 34px;
+  }
+
+  .life-goals {
+    padding-left: 26px;
+  }
+
+  .life-goals li {
+    font-size: 16px;
+  }
+
+  .goal-row {
+    flex-wrap: wrap;
+  }
+
+  .goal-title {
+    flex: 1;
+  }
+
+  .goal-actions {
+    margin-left: 25px;
+  }
+
+  .goal-form {
+    flex-wrap: wrap;
+  }
+
+  .goal-form input {
+    flex-basis: 100%;
+  }
+
+}
+
+/* Vertical social media links */
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.social-links a,
+.social-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.site-footer {
+  align-items: flex-start;
+}
+
+/* Slightly tighter navbar spacing
+   to accommodate List 100 */
+
+.nav-links {
+  gap: 19px;
+}
+
+
