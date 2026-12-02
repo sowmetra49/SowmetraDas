@@ -1298,3 +1298,189 @@ button.goal-status:hover:not(:disabled) {
 }
 
 
+/* =================================
+   INSPO — PERSONAL MOOD BOARD
+================================= */
+
+.inspo-page {
+  min-height: 400px;
+}
+
+.inspo-page h1 {
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.inspo-intro {
+  font-size: 17px;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+/* Image upload panel */
+
+.inspo-upload {
+  padding: 20px;
+  margin: 20px 0 30px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+}
+
+.inspo-upload label {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+/* Pinterest-style columns */
+
+.inspo-gallery {
+  column-count: 3;
+  column-gap: 14px;
+}
+
+.inspo-card {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+button.inspo-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.inspo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+  transition: filter 0.2s ease;
+}
+
+.inspo-card img:hover {
+  filter: brightness(0.94);
+}
+
+/* Owner-only delete button */
+
+button.inspo-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 28px;
+  height: 28px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: #00000088;
+  color: white;
+  font-size: 21px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+button.inspo-delete:hover {
+  background: #a03737;
+}
+
+/* Fullscreen image viewer */
+
+.inspo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.92);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  cursor: zoom-out;
+}
+
+.inspo-lightbox img {
+  max-width: 95vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 4px;
+  cursor: default;
+}
+
+button.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+.inspo-count {
+  margin-top: 20px;
+}
+
+/* Navbar spacing */
+
+.nav-links {
+  gap: 17px;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+
+  .inspo-gallery {
+    column-count: 2;
+    column-gap: 12px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .inspo-gallery {
+    column-count: 2;
+    column-gap: 8px;
+  }
+
+  .inspo-card {
+    margin-bottom: 8px;
+  }
+
+  .inspo-page h1 {
+    font-size: 34px;
+  }
+
+  .inspo-lightbox {
+    padding: 10px;
+  }
+
+}
+
+
