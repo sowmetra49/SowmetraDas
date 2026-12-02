@@ -1,4 +1,4 @@
-:root {
+/* :root {
   font-family: ui-monospace, 'Courier New', monospace;
   font-size: 15px;
   line-height: 1.65;
@@ -54,19 +54,533 @@ article { max-width: 700px; }
   main { margin: 20px auto; padding: 0 14px; }
   h1 { font-size: 1.5rem; }
   .nav { gap: 8px; }
-} */
+} */ */
  /* Custom design overrides
 
-/* Custom design overrides */
+/* ==============================
+   1. FONTS AND COLOURS
+================================ */
+
 :root {
-  font-family: monospace;
-  font-size: 15px;
-  --bg: #f5f0e5;
-  --fg: #222;
-  --muted: #666;
-  --border: #aaa;
-  --hover: #eee;
-  --link: #0000bb;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+
+  --serif: Georgia, 'Times New Roman', serif;
+
+  --bg: #f8f6f0;
+  --fg: #282923;
+  --muted: #60645b;
+  --border: #d8d8ce;
+  --link: #455943;
+  --hover: #eeece4;
+  --surface: #fdfbf6;
+  --primary: #455943;
+  --on-primary: #ffffff;
+  --error: #9c3030;
+
   color-scheme: light;
 }
-main { max-width: 900px; }
+
+/* Dark mode colours */
+
+:root[data-theme='dark'] {
+  --bg: #1d211e;
+  --fg: #eae8de;
+  --muted: #b6bcaf;
+  --border: #454d43;
+  --link: #b8cba9;
+  --hover: #343d34;
+  --surface: #252b25;
+  --primary: #c1d0b4;
+  --on-primary: #253124;
+  --error: #ffb6b6;
+
+  color-scheme: dark;
+}
+
+/* ==============================
+   2. GENERAL WEBSITE DESIGN
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 30px 48px;
+}
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0.8em 0 0.45em;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: 1.65rem;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0.8em 0;
+}
+
+a, .text-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* ==============================
+   3. NAVIGATION BAR
+================================ */
+
+.toolbar, .heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.heading {
+  justify-content: space-between;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.nav {
+  font-size: 0.88rem;
+  gap: 18px;
+}
+
+.site-brand {
+  font-family: var(--serif);
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.nav-link {
+  text-decoration: none;
+}
+
+.nav-link[aria-current='page'] {
+  text-decoration: underline;
+}
+
+.nav button {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+}
+
+/* ==============================
+   4. HOMEPAGE
+================================ */
+
+.hero {
+  padding: 55px 0 44px;
+}
+
+.eyebrow {
+  color: var(--link);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.17em;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 8vw, 5rem);
+  line-height: 1.06;
+  margin: 20px 0;
+  letter-spacing: -0.045em;
+}
+
+.hero h1 em {
+  color: var(--link);
+  font-weight: normal;
+}
+
+.hero-intro {
+  color: var(--muted);
+  max-width: 470px;
+  font-size: 1.05rem;
+}
+
+.primary-link,
+.heading > button,
+.login button,
+form .toolbar button[type='submit'],
+form .toolbar button:first-child {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+  padding: 10px 20px;
+  margin-top: 12px;
+}
+
+.primary-link:hover {
+  opacity: 0.88;
+}
+
+.private-note {
+  margin-top: 12px;
+}
+
+.about-space {
+  border-top: 1px solid var(--border);
+  padding: 25px 0 12px;
+}
+
+.about-space p {
+  max-width: 600px;
+  color: var(--muted);
+}
+
+/* ==============================
+   5. BUTTONS AND INPUTS
+================================ */
+
+button, input, textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 9px 13px;
+}
+
+button {
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.heading > button:hover:not(:disabled),
+.login button:hover:not(:disabled),
+form .toolbar button:first-child:hover:not(:disabled) {
+  background: var(--primary);
+  opacity: 0.88;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.text-link {
+  background: transparent;
+  color: var(--link);
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font-size: inherit;
+}
+
+button.text-link:hover:not(:disabled) {
+  background: transparent;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 18px;
+}
+
+textarea {
+  min-height: 310px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+#content {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+}
+
+/* ==============================
+   6. LOGIN PAGE
+================================ */
+
+.login {
+  max-width: 440px;
+  margin: 45px auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.login h1 {
+  margin-top: 0;
+}
+
+.login button {
+  width: 100%;
+}
+
+/* ==============================
+   7. BLOG DIRECTORY
+================================ */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 0.86rem;
+}
+
+th {
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+td:not(:first-child) {
+  white-space: nowrap;
+}
+
+td:first-child {
+  min-width: 170px;
+  overflow-wrap: anywhere;
+  font-size: 0.98rem;
+}
+
+.actions button {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* ==============================
+   8. BLOG READING PAGE
+================================ */
+
+article {
+  max-width: 690px;
+  margin: 35px auto;
+}
+
+article h1 {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+}
+
+.article-content {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   9. FOOTER AND MESSAGES
+================================ */
+
+.muted, footer {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.error {
+  color: var(--error);
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   10. MOBILE PHONE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
+  main {
+    padding: 20px 18px 32px;
+  }
+
+  .nav {
+    gap: 11px;
+  }
+
+  .site-brand {
+    flex-basis: 100%;
+  }
+
+  .nav .spacer {
+    display: none;
+  }
+
+  .hero {
+    padding: 32px 0;
+  }
+
+  .login {
+    padding: 22px;
+    margin: 25px auto;
+  }
+
+  .article-content {
+    font-size: 1.08rem;
+  }
+}
+:root {
+  --bg: #f5f0e6;
+  --fg: #292929;
+  --primary: #455943;
+  --link: #455943;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Improved navigation bar */
+
+.nav {
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.65;
+}
+
+.nav-link[aria-current="page"] {
+  text-decoration: none;
+  border-bottom: 1px solid var(--link);
+}
+
+/* Moon and sun button */
+
+.nav .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--fg);
+  transition: background 0.2s ease;
+}
+
+.nav .theme-toggle:hover {
+  background: var(--hover);
+}
+
+/* About and Now pages */
+
+.personal-page {
+  max-width: 680px;
+  padding: 45px 0;
+  min-height: 400px;
+}
+
+.personal-page h1 {
+  font-size: clamp(36px, 6vw, 52px);
+  margin-bottom: 30px;
+}
+
+.personal-page h2 {
+  margin-top: 35px;
+}
+
+.personal-page p {
+  line-height: 1.9;
+}
+
+/* Mobile navigation */
+
+@media (max-width: 600px) {
+  .nav {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .personal-page {
+    padding: 25px 0;
+  }
+}
+
+
