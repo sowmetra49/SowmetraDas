@@ -1,4 +1,4 @@
-
+import './dock.css';
 import { useEffect, useState } from 'react';
 
 import { db, configured, ownerId } from './supabase.js';

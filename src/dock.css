@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600&display=swap');
-*/
+
 .site-shell.dock-site {
   padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px));
   min-height: 100vh;
