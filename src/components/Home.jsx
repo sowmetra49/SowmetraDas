@@ -28,15 +28,10 @@ export default function Home() {
       <div className="biography">
 
         <p>
-          Hello! I'm Sowmetra. Welcome to my little
-          corner of the internet.
+          Hello! I'm Sowmetra.
         </p>
 
-        <p>
-          I enjoy reading, learning new things,
-          exploring ideas and understanding the
-          world around me.
-        </p>
+       
 
         <p>
           I created this website as a place to
@@ -59,10 +54,7 @@ export default function Home() {
           <a href="#/mindfulness">mindfulness corner</a>.
         </p>
 
-        <p>
-          This website, like myself, is always
-          a work in progress.
-        </p>
+        
 
         <p className="signature">
           — Sowmetra

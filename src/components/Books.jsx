@@ -146,17 +146,10 @@ export default function Books() {
       </div>
 
       <p className="muted">
-        A collection of books I have read,
-        am reading, and hope to read.
+        My collection
       </p>
 
-      <a
-        href={GOODREADS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Goodreads profile ↗
-      </a>
+     
 
       {/* Reading statistics */}
 
