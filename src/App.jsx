@@ -2,9 +2,13 @@
 import { useEffect, useState } from 'react';
 
 import { db, configured, ownerId } from './supabase.js';
-import { SITE_NAME, SOCIALS } from './site.js';
+import { SITE_NAME } from './site.js';
+import './dock.css';
 
 import Home from './components/Home.jsx';
+import About from './components/About.jsx';
+import Dock from './components/Dock.jsx';
+import Inspo from './components/Inspo.jsx';
 import Login from './components/Login.jsx';
 import BlogList from './components/BlogList.jsx';
 import BlogEditor from './components/BlogEditor.jsx';
@@ -12,9 +16,10 @@ import BlogReader from './components/BlogReader.jsx';
 import Books from './components/Books.jsx';
 import Projects from './components/Projects.jsx';
 import List100 from './components/List100.jsx';
-import Inspo from './components/Inspo.jsx';
 import Mindfulness from './components/Mindfulness.jsx';
+
 const NAVIGATION = [
+  ['home', 'Home'],
   ['about', 'About'],
   ['blog', 'Blog'],
   ['books', 'Books'],
@@ -30,7 +35,7 @@ function getPage() {
 
   return NAVIGATION.some(([value]) => value === page)
     ? page
-    : 'about';
+    : 'home';
 }
 
 function getTheme() {
@@ -456,178 +461,58 @@ export default function App() {
   }
 
   // Website layout
-
   return (
-
-    <main className="site-shell">
-
-      {/* Navigation bar */}
-
-      <header className="site-header">
-
-        <a className="site-brand" href="#/">
-          {SITE_NAME}
-        </a>
-
-        <nav
-          className="nav-links"
-          aria-label="Main navigation"
-        >
-
-          {NAVIGATION.map(([value, label]) => (
-
-            <a
-              className="nav-link"
-              href={`#/${value}`}
-              key={value}
-              aria-current={
-                page === value ? 'page' : undefined
-              }
-            >
-              {label}
-            </a>
-
-          ))}
-
+    <main className="site-shell dock-site">
+      <header className="site-header dock-header">
+        <a className="site-brand" href="#/">{SITE_NAME}</a>
+        <div className="header-controls">
           <button
+            type="button"
             className="theme-toggle"
             onClick={() => setDark(old => !old)}
-            aria-label={
-              dark
-                ? 'Switch to light mode'
-                : 'Switch to dark mode'
-            }
-            title={
-              dark ? 'Light mode' : 'Dark mode'
-            }
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={dark ? 'Light mode' : 'Dark mode'}
           >
-
             <ThemeIcon dark={dark} />
-
           </button>
-
           {authorized && (
-
-            <button
-              className="logout-button"
-              disabled={busy}
-              onClick={logout}
-            >
+            <button className="logout-button" disabled={busy} onClick={logout}>
               Log out
             </button>
-
           )}
-
-        </nav>
-
+        </div>
       </header>
 
-      {/* Website pages */}
-
       <div className="page-content">
-
-        {page === 'about' && <Home />}
-
-        {page === 'blog' && renderBlog()}
-
-        {page === 'books' && (
-          <Books authorized={authorized} />
+        {page !== 'mindfulness' && (
+          <div className="dock-page-enter" key={page}>
+            {page === 'home' && <Home />}
+            {page === 'about' && <About />}
+            {page === 'blog' && renderBlog()}
+            {page === 'books' && <Books authorized={authorized} />}
+            {page === 'projects' && <Projects />}
+            {page === 'list100' && <List100 authorized={authorized} />}
+            {page === 'inspo' && <Inspo authorized={authorized} />}
+          </div>
         )}
 
-        {page === 'projects' && <Projects />}
-        {page === 'list100' && (
-  <List100 authorized={authorized} />
-)}
-{page === 'inspo' && (
-  <Inspo authorized={authorized} />
-)}
-
-        {/* Keep timer running during navigation */}
-
-        <div hidden={page !== 'mindfulness'}>
-
+        {/* Keep the timer mounted so navigation never resets it. */}
+        <div className="dock-page-enter" hidden={page !== 'mindfulness'}>
           <Mindfulness authorized={authorized} />
-
         </div>
 
         {authorized && error && (
-
-          <p role="alert" className="error">
-            {error}
-          </p>
-
+          <p role="alert" className="error">{error}</p>
         )}
-
       </div>
 
-      {/* Footer */}
-
-      <footer className="site-footer">
-
-        <div className="social-links">
-
-          {SOCIALS.map(social =>
-
-            social.url ? (
-
-              <a
-                key={social.name}
-                href={social.url}
-                target={
-                  social.url.startsWith('mailto:')
-                    ? undefined
-                    : '_blank'
-                }
-                rel="noopener noreferrer"
-              >
-
-                <span
-                  className="social-symbol"
-                  aria-hidden="true"
-                >
-                  {social.symbol}
-                </span>
-
-                {social.name}
-
-              </a>
-
-            ) : (
-
-              <span
-                className="social-placeholder"
-                key={social.name}
-                title="Profile link coming soon"
-              >
-
-                <span
-                  className="social-symbol"
-                  aria-hidden="true"
-                >
-                  {social.symbol}
-                </span>
-
-                {social.name}
-
-              </span>
-
-            )
-          )}
-
-        </div>
-
+      <footer className="site-footer dock-footer">
         <div className="footer-note">
-
-          <p>A little space on the internet.</p>
-
-          <p>
-            © {new Date().getFullYear()} {SITE_NAME}
-          </p>
-
+          <p>© {new Date().getFullYear()} {SITE_NAME}</p>
         </div>
-
       </footer>
 
+      <Dock page={page} navigation={NAVIGATION} />
     </main>
   );
 }

@@ -13,11 +13,12 @@ export default function Projects() {
 
         <article className="project-item">
 
-          <h2>Sowmetra</h2>
+         
 
           <p>
-            My personal website. A place for writing,
-            reading, learning and reflection.
+            My Website <br></br>
+            
+            Made by 
           </p>
 
           <p className="muted">
@@ -31,7 +32,7 @@ export default function Projects() {
       </div>
 
       <p className="muted">
-        More projects coming soon.
+        More projects coming soon.(˶˃ ᵕ ˂˶)
       </p>
 
     </section>

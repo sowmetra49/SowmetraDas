@@ -16,7 +16,7 @@ export default function Login({ onLogin }) {
   return (
     <section className="login">
       <h1>private blog.</h1>
-      <p className="muted">this little corner of the internet is private.</p>
+      <p className="muted">Personal use only</p>
       <form onSubmit={submit}>
         <label htmlFor="email">Email</label>
         <input id="email" type="email" autoComplete="username" value={email}

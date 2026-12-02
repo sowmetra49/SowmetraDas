@@ -213,11 +213,11 @@ export default function Inspo({ authorized }) {
 
     <section className="inspo-page">
 
-      <h1>Inspo</h1>
+      <h1>Inspo𖦹</h1>
 
       <p className="inspo-intro">
 
-        A collection of things that inspire me.
+        A collection of pictures that inspire me.
 
       </p>
 

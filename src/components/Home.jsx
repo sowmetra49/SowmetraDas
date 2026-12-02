@@ -1,67 +1,47 @@
+// import { useState } from 'react';
+// import { SITE_NAME } from '../site.js';
 
-import { useState } from 'react';
+// export default function Home() {
+//   const [missing, setMissing] = useState(false);
+
+//   return (
+//     <section className="literary-home">
+//       <div className="literary-copy">
+//         <p className="home-kicker">A little corner of the internet</p>
+//         <h1>Hey there,</h1>
+//         <p>I'm {SITE_NAME}. Welcome </p>
+//         <p>
+          
+//         </p>
+//         <p>
+//          .
+//         </p>
+//         <p className="home-quote">The mystery of human existence lies not in just staying alive, but in finding something to live for.</p>
+       
+//         {/* <a className="about-text-link" href="#/about">A little more about me ↗</a> */}
+//       </div>
+//       <div className="literary-portrait">
+//         {missing ? (
+//           <div className="literary-photo portrait-fallback">Your profile photo</div>
+//         ) : (
+//           <img
+//             className="literary-photo"
+//             src={`${import.meta.env.BASE_URL}profile.jpg`}
+//             alt={SITE_NAME}
+//             onError={() => setMissing(true)}
+//           />
+//         )}
+//       </div>
+//     </section>
+//   );
+// }
+
+import { SITE_NAME } from '../site.js';
 
 export default function Home() {
-
-  const [imageMissing, setImageMissing] = useState(false);
-
   return (
-    <section className="home-page">
-
-      <div className="profile-wrap">
-
-        {imageMissing ? (
-          <div className="profile-placeholder">
-            Your profile photo
-          </div>
-        ) : (
-          <img
-            className="profile-photo"
-            src={`${import.meta.env.BASE_URL}profile.jpg`}
-            alt="Sowmetra"
-            onError={() => setImageMissing(true)}
-          />
-        )}
-
-      </div>
-
-      <div className="biography">
-
-        <p>
-          Hello! I'm Sowmetra.
-        </p>
-
-       
-
-        <p>
-          I created this website as a place to
-          document my thoughts, experiences,
-          interests and the things I discover
-          along the way.
-        </p>
-
-      
-
-        <p>
-          You can explore my
-          {' '}
-          <a href="#/books">bookshelf</a>,
-          see what I'm working on in
-          {' '}
-          <a href="#/projects">projects</a>,
-          or spend some quiet time in the
-          {' '}
-          <a href="#/mindfulness">mindfulness corner</a>.
-        </p>
-
-        
-
-        <p className="signature">
-          — Sowmetra
-        </p>
-
-      </div>
-
+    <section className="landing-home">
+      <h1>{SITE_NAME}</h1>
     </section>
   );
 }
