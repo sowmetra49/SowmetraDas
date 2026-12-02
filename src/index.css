@@ -1,0 +1,72 @@
+:root {
+  font-family: ui-monospace, 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  --bg: #fff;
+  --fg: #222;
+  --muted: #666;
+  --border: #aaa;
+  --link: #0000bb;
+  --hover: #eee;
+  --error: #a01818;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #181818;
+  --fg: #e6e6e6;
+  --muted: #aaa;
+  --border: #666;
+  --link: #a7bfff;
+  --hover: #303030;
+  --error: #ffadad;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+h1 { font-size: 1.85rem; line-height: 1.25; overflow-wrap: anywhere; }
+a, .text-link { color: var(--link); text-decoration: underline; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+button, input, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 2px; padding: 8px 12px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: var(--hover); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+button.text-link { background: transparent; border: 0; padding: 0; text-align: left; }
+label { display: block; font-size: .9rem; }
+input, textarea { display: block; width: 100%; margin: 5px 0 16px; }
+textarea { min-height: 260px; resize: vertical; }
+.toolbar, .heading { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.heading { justify-content: space-between; }
+.spacer { flex: 1; }
+.login { max-width: 420px; margin: 40px auto; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: normal; }
+td:not(:first-child) { white-space: nowrap; }
+td:first-child { min-width: 140px; overflow-wrap: anywhere; }
+.actions button { padding: 3px 6px; font-size: .85rem; }
+article { max-width: 700px; }
+.article-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+.muted, footer { color: var(--muted); font-size: .85rem; }
+.error { color: var(--error); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main { margin: 20px auto; padding: 0 14px; }
+  h1 { font-size: 1.5rem; }
+  .nav { gap: 8px; }
+} */
+ /* Custom design overrides
+
+/* Custom design overrides */
+:root {
+  font-family: monospace;
+  font-size: 15px;
+  --bg: #f5f0e5;
+  --fg: #222;
+  --muted: #666;
+  --border: #aaa;
+  --hover: #eee;
+  --link: #0000bb;
+  color-scheme: light;
+}
+main { max-width: 900px; }
