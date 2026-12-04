@@ -1,3 +1,9 @@
+import Journal from './components/Journal.jsx';
+
+import VisitorStats, {
+  VisitTracker
+} from './components/VisitorStats.jsx';
+
 import './dock.css';
 import { useEffect, useState } from 'react';
 
@@ -463,6 +469,8 @@ export default function App() {
   // Website layout
   return (
     <main className="site-shell dock-site">
+  <VisitTracker authorized={authorized} />
+
       <header className="site-header dock-header">
         <a className="site-brand" href="#/">{SITE_NAME}</a>
         <div className="header-controls">
@@ -487,8 +495,20 @@ export default function App() {
         {page !== 'mindfulness' && (
           <div className="dock-page-enter" key={page}>
             {page === 'home' && <Home />}
-            {page === 'about' && <About />}
-            {page === 'blog' && renderBlog()}
+            {page === 'about' && (
+  <>
+    <About />
+
+    <VisitorStats authorized={authorized} />
+  </>
+)}
+
+            {page === 'blog' && (
+  <Journal
+    authorized={authorized}
+    onLogin={login}
+  />
+)}
             {page === 'books' && <Books authorized={authorized} />}
             {page === 'projects' && <Projects />}
             {page === 'list100' && <List100 authorized={authorized} />}
