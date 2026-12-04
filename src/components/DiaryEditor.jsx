@@ -324,10 +324,36 @@ export default function DiaryEditor({
     }
   }, [editor, locked]);
 
-  async function addPhoto(event) {
-    const file = event.target.files?.[0];
+function addPhoto(event) {
+  const file = event.target.files?.[0];
+  event.target.value = '';
 
-    event.target.value = '';
+  if (file) insertPhoto(file);
+}
+
+function pastePhoto(event) {
+  const clipboard = event.clipboardData;
+
+  const file =
+    Array.from(clipboard?.files || [])
+      .find(f => f.type.startsWith('image/')) ||
+    Array.from(clipboard?.items || [])
+      .find(item =>
+        item.kind === 'file' &&
+        item.type.startsWith('image/')
+      )?.getAsFile();
+
+  if (!file) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (!busy && !uploadLock.current) {
+    insertPhoto(file);
+  }
+}
+
+async function insertPhoto(file) {
 
     if (!file || !editor || uploadLock.current || busy) {
       return;
@@ -535,7 +561,11 @@ export default function DiaryEditor({
           onChange={addPhoto}
         />
 
-        <div className="diary-writing-area">
+        <div
+  className="diary-writing-area"
+  onPasteCapture={pastePhoto}
+>
+  
           <EditorContent
             editor={editor}
             className="diary-prose"

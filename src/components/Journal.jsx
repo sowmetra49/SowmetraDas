@@ -1,3 +1,4 @@
+import JournalChapters from './JournalChapters.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 import {
@@ -585,7 +586,9 @@ export default function Journal({ authorized }) {
           ← Back to blog
         </button>
 
-        <article className="diary-entry">
+        <JournalChapters post={reading}>
+  <article className="diary-entry">
+  
           <time className="diary-date">
             {displayDate(entryDate(reading))}
           </time>
@@ -646,7 +649,8 @@ export default function Journal({ authorized }) {
               </div>
             </div>
           )}
-        </article>
+          </article>
+</JournalChapters>  
 
         {error && (
           <p className="diary-error">{error}</p>

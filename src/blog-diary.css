@@ -1239,3 +1239,266 @@ html[data-theme="dark"]:has(.journal-index)
     gap: 8px;
   }
 }
+/* =====================================
+   BLOG CHAPTERS AND WORD COUNT
+===================================== */
+
+.diary.journal-reader {
+  max-width: 1180px;
+  width: 100%;
+}
+
+.site-shell.dock-site:has(.journal-reader) {
+  max-width: 1280px;
+  width: calc(100% - 40px);
+}
+
+.journal-reading-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) 270px;
+
+  align-items: start;
+
+  gap: clamp(30px, 5vw, 75px);
+}
+
+.journal-reading-main {
+  min-width: 0;
+}
+
+.journal-reading-main .diary-entry {
+  border-bottom: none;
+}
+
+/* CHAPTER SIDEBAR */
+
+.journal-chapters {
+  position: sticky;
+
+  top: 28px;
+
+  padding: 20px 0;
+
+  font-family: system-ui, sans-serif;
+
+  max-height: calc(100vh - 150px);
+
+  overflow-y: auto;
+}
+
+.journal-chapters-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: var(--diary-muted);
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.10em;
+}
+
+/* CHAPTER TIMELINE */
+
+.journal-chapters nav {
+  display: flex;
+
+  flex-direction: column;
+
+  position: relative;
+}
+
+.diary .journal-chapter-link {
+  display: flex;
+
+  align-items: flex-start;
+
+  position: relative;
+
+  gap: 12px;
+
+  width: 100%;
+
+  padding: 8px 0;
+
+  min-height: 30px;
+
+  border: none;
+
+  border-radius: 0;
+
+  background: transparent;
+
+  color: var(--diary-muted);
+
+  text-align: left;
+
+  font-family: system-ui, sans-serif;
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 1.55;
+}
+
+.diary .journal-chapter-link:hover {
+  background: transparent;
+
+  border: none;
+
+  color: var(--diary-heading);
+}
+
+/* VERTICAL CONNECTING LINE */
+
+.journal-chapter-link:not(:last-child)::after {
+  content: '';
+
+  position: absolute;
+
+  left: 3px;
+
+  top: 19px;
+
+  bottom: -12px;
+
+  width: 1px;
+
+  background: var(--diary-line);
+}
+
+/* CHAPTER DOTS */
+
+.journal-chapter-dot {
+  display: block;
+
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: 7px;
+
+  height: 7px;
+
+  margin-top: 7px;
+
+  border-radius: 50%;
+
+  border: 1px solid var(--diary-muted);
+
+  background: transparent;
+
+  z-index: 1;
+}
+
+/* ACTIVE CHAPTER */
+
+.diary .journal-chapter-link.active {
+  color: var(--diary-heading);
+
+  font-weight: 500;
+}
+
+.journal-chapter-link.active
+.journal-chapter-dot {
+  background: var(--diary-heading);
+
+  border-color: var(--diary-heading);
+}
+
+/* CHAPTER WORD COUNTS */
+
+.journal-chapter-label {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.journal-chapter-label small {
+  color: var(--diary-muted);
+
+  font-size: 12px;
+
+  font-weight: 400;
+}
+
+.journal-no-chapters {
+  color: var(--diary-muted);
+
+  font-size: 13px;
+}
+
+/* SCROLL POSITION */
+
+.journal-reading-main
+.tiptap :is(h1, h2, h3) {
+  scroll-margin-top: 45px;
+
+  margin-top: 1.8em;
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] .journal-reader {
+  --diary-heading: #f1f1f1;
+  --diary-text: #b5b5bb;
+  --diary-muted: #99999f;
+  --diary-line: #3c3b40;
+}
+
+html[data-theme="dark"]:has(.journal-reader),
+html[data-theme="dark"]:has(.journal-reader) body,
+html[data-theme="dark"]:has(.journal-reader)
+.site-shell.dock-site {
+  background: #201f22 !important;
+}
+
+/* MOBILE AND TABLET */
+
+@media (max-width: 900px) {
+  .journal-reading-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .journal-chapters {
+    position: static;
+
+    grid-row: 1;
+
+    max-height: none;
+
+    padding: 15px;
+
+    border: 1px solid var(--diary-line);
+
+    border-radius: 6px;
+  }
+
+  .journal-chapters-header {
+    margin-bottom: 8px;
+  }
+
+  .journal-reading-main {
+    max-width: 680px;
+
+    width: 100%;
+
+    margin: 0 auto;
+  }
+
+  .site-shell.dock-site:has(.journal-reader) {
+    width: calc(100% - 24px);
+  }
+}
